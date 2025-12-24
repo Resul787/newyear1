@@ -1,0 +1,182 @@
+:root{
+  --bg1:#0b1020;
+  --bg2:#1a2a6c;
+  --card:#0f1733cc;
+  --text:#eef2ff;
+  --muted:#c7d2fe;
+  --accent:#a855f7; /* purple */
+  --accent2:#22c55e;
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--text);
+  background: radial-gradient(1200px 700px at 20% 20%, #7c3aed44, transparent 60%),
+              radial-gradient(1000px 700px at 80% 30%, #22c55e33, transparent 55%),
+              linear-gradient(160deg, var(--bg1), var(--bg2));
+  overflow-x:hidden;
+}
+
+.wrap{
+  min-height:100%;
+  display:grid;
+  place-items:center;
+  padding:24px;
+}
+
+.card{
+  width:min(920px, 92vw);
+  background: linear-gradient(180deg, #0f1733cc, #0b1020cc);
+  border:1px solid #ffffff1a;
+  border-radius:24px;
+  padding:28px 22px;
+  box-shadow: 0 20px 60px #00000055;
+  position:relative;
+  backdrop-filter: blur(10px);
+}
+
+.badge{
+  display:inline-block;
+  padding:8px 12px;
+  border-radius:999px;
+  background:#ffffff14;
+  border:1px solid #ffffff22;
+  color:var(--muted);
+  font-weight:600;
+  letter-spacing:.5px;
+}
+
+h1{
+  margin:14px 0 8px;
+  font-size: clamp(28px, 3.6vw, 44px);
+  line-height:1.1;
+}
+
+.sub{
+  margin:0 0 18px;
+  color:var(--muted);
+  font-size: clamp(14px, 1.8vw, 18px);
+}
+
+.btn{
+  width:100%;
+  border:none;
+  cursor:pointer;
+  padding:14px 16px;
+  border-radius:16px;
+  font-size:16px;
+  font-weight:700;
+  color:white;
+  background: linear-gradient(90deg, var(--accent), #ec4899);
+  box-shadow: 0 12px 30px #a855f744;
+  transition: transform .12s ease, filter .12s ease;
+}
+.btn:hover{ transform: translateY(-1px); filter: brightness(1.06); }
+.btn:active{ transform: translateY(1px) scale(.99); }
+
+.footer-note{
+  margin:16px 0 0;
+  color:#cbd5e1;
+  opacity:.8;
+  font-size:13px;
+  text-align:center;
+}
+
+.gift{
+  margin-top:18px;
+  padding:18px;
+  border-radius:18px;
+  background:#ffffff0f;
+  border:1px solid #ffffff1a;
+}
+
+.hidden{ display:none; }
+
+.pics{
+  display:grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap:14px;
+}
+@media (max-width: 720px){
+  .pics{ grid-template-columns: 1fr; }
+}
+
+.pic{
+  margin:0;
+  border-radius:18px;
+  overflow:hidden;
+  border:1px solid #ffffff22;
+  background:#00000022;
+  box-shadow: 0 10px 30px #00000055;
+  transform: translateY(10px);
+  opacity:0;
+  animation: popIn .7s ease forwards;
+}
+.pic:nth-child(2){ animation-delay:.15s; }
+.pic:nth-child(3){ animation-delay:.3s; }
+
+.pic img{
+  width:100%;
+  height:220px;
+  object-fit:cover;
+  display:block;
+}
+
+.msg{
+  margin-top:14px;
+  text-align:center;
+  opacity:0;
+  transform: translateY(8px);
+  animation: popIn .7s ease forwards;
+  animation-delay:.45s;
+}
+.msg h2{
+  margin:0 0 6px;
+  font-size:22px;
+}
+.msg p{
+  margin:0;
+  color:var(--muted);
+  font-size:16px;
+}
+
+/* petals (falling flowers) */
+#petal-layer{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  overflow:hidden;
+  z-index:50;
+}
+
+.petal{
+  position:absolute;
+  top:-40px;
+  width:14px;
+  height:14px;
+  border-radius: 6px 12px 6px 12px;
+  opacity:.95;
+  filter: blur(.1px);
+  animation-name: fall, sway, spin;
+  animation-timing-function: linear, ease-in-out, linear;
+  will-change: transform, top, left, opacity;
+}
+
+@keyframes fall{
+  to{ transform: translateY(110vh); opacity:0.9; }
+}
+@keyframes sway{
+  0%{ margin-left:0; }
+  50%{ margin-left:60px; }
+  100%{ margin-left:0; }
+}
+@keyframes spin{
+  to{ rotate: 360deg; }
+}
+
+@keyframes popIn{
+  to{ opacity:1; transform: translateY(0); }
+}
